@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom right, #eef3ff, #dbe5ff);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+/* Header */
+header {
+  background: #1a1f71;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Move everything to the left */
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: #fff; /* white background behind logo */
+  border-radius: 10px; /* smooth rounded shape */
+  padding: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Main */
+main {
+  flex: 1;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  /* center the single-card vertically to fill the page better */
+  min-height: calc(100vh - 140px); /* account for header + footer space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1.8rem;
+  color: #1a1f71;
+  margin-bottom: 2rem;
+}
+
+.subjects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.subject-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 300px;
+  transition: transform 0.3s;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+}
+
+.subject-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Common button base */
+.btn {
+  border: none;
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* YouTube style */
+.youtube-btn {
+  background: linear-gradient(180deg, #ff4b4b, #e53939);
+}
+.youtube-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* AI style */
+.ai-btn {
+  background: linear-gradient(180deg, #4cc9f0, #2aa6d6);
+}
+.ai-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* Icon sizing for lottie-player and imgs inside buttons */
+.btn .icon {
+  width: 34px;
+  height: 34px;
+  display: inline-block;
+}
+
+.btn-label {
+  line-height: 1;
+  font-size: 0.98rem;
+  color: white;
+}
+
+/* Slightly larger, friendlier card and title */
+.subject-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+}
+
+.subject-card h3 {
+  font-size: 1.25rem;
+  color: #18306d;
+}
+
+/* Footer */
+footer {
+  background: #1a1f71;
+  color: white;
+  text-align: center;
+  padding: 0.8rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* Single-subject layout */
+.single-card {
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border-radius: 18px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 24px rgba(19, 38, 77, 0.08);
+  max-width: 1100px; /* allow longer titles to fit on one line */
+  margin: 0 auto;
+  text-align: center;
+
+  /* increased height and vertical centering */
+  min-height: clamp(420px, 50vh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.single-title {
+  font-size: clamp(1.8rem, 4.2vw, 3rem); /* responsive but large */
+  line-height: 1.02;
+  color: #10264f;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  white-space: nowrap; /* keep the subject on a single line on larger screens */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.single-desc {
+  color: #405b92;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.single-tabs {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.big-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 36px 64px; /* taller and wider tappable area */
+  border-radius: 20px;
+  border: none;
+  color: white;
+  font-weight: 800;
+  font-size: 1.6rem; /* larger label */
+  box-shadow: 0 14px 30px rgba(16, 38, 79, 0.08);
+  cursor: pointer;
+  min-width: 420px; /* wider tabs */
+  min-height: 120px; /* ensure increased height visually */
+}
+
+.youtube-tab {
+  background: linear-gradient(180deg, #ff6b6b, #ff3b3b);
+}
+
+.ai-tab {
+  background: linear-gradient(180deg, #4cc9f0, #2aa6d6);
+}
+
+.big-tab .icon {
+  width: 80px; /* larger icon */
+  height: 80px;
+}
+
+@media (max-width: 640px) {
+  .big-tab {
+    min-width: 100%;
+    justify-content: center;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+  }
+  .single-card {
+    padding: 1.2rem;
+  }
+  .single-title {
+    font-size: 2rem;
+    white-space: normal;
+  }
+}
