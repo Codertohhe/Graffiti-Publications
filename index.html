@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Curio Publication - friendly learning resources for kids" />
+    <meta
+      name="description"
+      content="Curio Publication - friendly learning resources for kids"
+    />
     <title>Subjects Portal | Publication</title>
-    <!-- Use Poppins for a clean, friendly look -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Professional font (Inter) and kid-friendly display font (Baloo 2) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 
-    <script defer src="script.js"></script>
     <link rel="icon" href="./assets/logo.png" />
   </head>
   <body>
@@ -18,24 +20,223 @@
       <div class="logo">
         <img src="./assets/logo.png" alt="Publication Logo" />
         <div>
-          <h1>Curio Publication</h1>
-          <p class="site-tag">Learn, Create & Explore — safe resources for curious kids</p>
+          <h1>Curio Publishing</h1>
+          <p class="site-tag">
+            From Curiosity to Confidence - K-12 Curriculum Solutions for Future
+            Leaders
+          </p>
         </div>
       </div>
     </header>
 
     <!-- Main Section -->
     <main>
-      <!-- Single subject area -->
       <div class="subjects-container" id="subjectsContainer" role="main">
-        <!-- Single-subject content will be injected here -->
+        <!-- Example single subject card -->
+        <div class="single-card">
+          <h2 class="single-title">Curio LKG Aarambh Shabdmala</h2>
+          <p class="single-desc">Explore interactive learning resources</p>
+          <div class="single-tabs">
+            <!-- Lottie player (will load once when this block is parsed) -->
+            <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+            <button
+              class="big-tab youtube-tab"
+              onclick="alert('YouTube clicked!')"
+              aria-label="Watch Videos"
+            >
+              <lottie-player
+                src="./assets/Youtube.json"
+                background="transparent"
+                speed="1"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  display: inline-block;
+                  vertical-align: middle;
+                "
+                loop
+                autoplay
+                aria-hidden="true"
+              ></lottie-player>
+              <span>Watch Videos</span>
+            </button>
+            <button
+              class="big-tab ai-tab"
+              onclick="alert('AI Helper clicked!')"
+              aria-label="Ask the AI"
+            >
+              <lottie-player
+                src="./assets/eve.json"
+                background="transparent"
+                speed="1"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  display: inline-block;
+                  vertical-align: middle;
+                "
+                loop
+                autoplay
+                aria-hidden="true"
+              ></lottie-player>
+              <span>AI Assistant</span>
+            </button>
+          </div>
+        </div>
       </div>
     </main>
 
     <!-- Footer -->
     <footer>
-      <p>© 2025 Curio Publication | All Rights Reserved</p>
+      <div class="footer-content">
+        <div class="footer-col logo-section">
+          <a
+            href="https://www.curiopublishing.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Curio Publishing Home"
+          >
+            <img src="./assets/logo.png" alt="Curio Publishing logo" />
+          </a>
+
+          <div class="ceo-info">
+            <h5>Keshav Bansal</h5>
+            <p class="footer-title">Publisher & CEO</p>
+
+            <div class="contact-item">
+              <svg
+                class="icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 3.08 4.18 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.72c.12.99.34 1.95.64 2.86a2 2 0 0 1-.45 2.11L9.91 10.09a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.11-.45c.9.3 1.87.52 2.86.64A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              <a href="tel:+918451032616" aria-label="Call Keshav Bansal"
+                >+91 84510 32616</a
+              >
+            </div>
+
+            <div class="contact-item">
+              <svg
+                class="icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <a href="mailto:kbansal@curiopublishing.com"
+                >kbansal@curiopublishing.com</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Head Office</h4>
+          <address>
+            392, Udyog Kendra Extension 1,<br />
+            Ecotech 3, Greater Noida,<br />
+            Uttar Pradesh - 201301
+          </address>
+
+          <div class="contact-item">
+            <svg
+              class="icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 3.08 4.18 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.72c.12.99.34 1.95.64 2.86a2 2 0 0 1-.45 2.11L9.91 10.09a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.11-.45c.9.3 1.87.52 2.86.64A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <div>
+              <a href="tel:+919358478056">+91 93584 78056</a>,
+              <a href="tel:+919997450720">+91 99974 50720</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <svg
+              class="icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <a href="mailto:sales@curiopublishing.in"
+              >sales@curiopublishing.in</a
+            >
+          </div>
+
+          <div class="contact-item">
+            <svg
+              class="icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+            <a
+              href="https://www.curiopublishing.com"
+              target="_blank"
+              rel="noopener"
+              >www.curiopublishing.com</a
+            >
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Branch Office</h4>
+          <address>
+            48-54, 2nd Floor, 2nd Cross<br />
+            Shri Vaishnodevi Industrial Estate<br />
+            Kumalogodu Village, Kengeri Hobli<br />
+            Bengaluru, Karnataka - 560074
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Curio Publishing Pvt. Ltd. | All Rights Reserved</p>
+      </div>
     </footer>
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
   </body>
 </html>
