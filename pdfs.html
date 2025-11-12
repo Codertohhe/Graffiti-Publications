@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graffiti Publications Gk — PDFs</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Baloo+2:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./assets/logo.png" />
+    <style>
+      /* Re-usable grid from chapters.html for PDF cards */
+      .pdfs-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+        width: 100%;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 0.5rem;
+        box-sizing: border-box;
+      }
+
+      .pdf-link {
+        display: block;
+        /* soft colored background with accent left border */
+        background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+        border-left: 8px solid #2563eb;
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+        box-shadow: 0 8px 22px rgba(16, 24, 40, 0.06);
+        color: #0b2545;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 1.125rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .pdf-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      @media (max-width: 520px) {
+        .pdfs-list {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+          padding: 0 1rem;
+        }
+        .pdf-link {
+          font-size: 1.15rem;
+          padding: 1.1rem 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="./assets/logo.png" alt="Publication Logo" />
+        <div>
+          <h1>Graffiti Publications</h1>
+          <p class="site-tag">Graffiti Publications Gk  — PDFs</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a
+          class="small-link back"
+          href="./index.html"
+          aria-label="Back to Home"
+          style="
+            color: #1e3a8a;
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+          "
+          >← Home</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <div class="subjects-container">
+        <div class="single-card">
+          <h2 class="single-title">PDFs</h2>
+          <p class="single-desc">
+           Choose a PDF to open and view its contents.
+          </p>
+
+          <div id="pdfs" class="pdfs-list" role="list">
+            <!-- PDFs are injected by the script below -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-col logo-section">
+          <a
+            href="https://www.curiopublishing.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Curio Publishing Home"
+          >
+            <img src="./assets/logo.png" alt="Graffiti Publications logo" />
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Graffiti Publications</h4>
+          <address><br /></address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Graffiti Publications | All Rights Reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      // List of PDFs. Update `href` to match actual file locations.
+      const pdfs = [
+        {
+          id: 1,
+          title: "magic word thankyou gk - 01 (PDF)",
+          href: "./assets/pdf/magic_word_thankyou_gk_01.pdf",
+        },
+        {
+          id: 2,
+          title: "reasoning worksheet gk - 01 (PDF)",
+          href: "./assets/pdf/reasoning_worksheet_gk_01.pdf",
+        },
+      ];
+
+      const container = document.getElementById("pdfs");
+
+      function render() {
+        if (!pdfs || pdfs.length === 0) {
+          container.innerHTML =
+            "<p>No PDFs found. Please add PDF files to <code>assets/pdfs/</code> and update this page.</p>";
+          return;
+        }
+
+        container.innerHTML = pdfs
+          .map(
+            (p) =>
+              `\n          <a class="pdf-link" role="listitem" href="${p.href}" target="_blank" rel="noopener noreferrer" id="pdf-${p.id}">${p.title}</a>\n        `
+          )
+          .join("");
+      }
+
+      render();
+    </script>
+  </body>
+</html>

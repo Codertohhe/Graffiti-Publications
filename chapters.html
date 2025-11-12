@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graffiti Publications Gk — Chapters</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Baloo+2:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link rel="icon" href="./assets/logo.png" />
+    <style>
+      /* Responsive grid layout for chapters: rows with multiple columns on wide screens */
+      .chapters-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+        width: 100%;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 0.5rem;
+        box-sizing: border-box;
+      }
+
+      .chapter-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        color: #1e3a8a;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 1.05rem;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        min-height: 56px;
+      }
+
+      .chapter-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Small screens: single column, slightly larger tap area */
+      @media (max-width: 520px) {
+        .chapters-list {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+          padding: 0 1rem;
+        }
+        .chapter-link {
+          font-size: 1.15rem;
+          padding: 1.1rem 1.25rem;
+        }
+      }
+
+      .back-row {
+        margin-top: 1.25rem;
+        text-align: center;
+      }
+
+      .small-link.back {
+        display: inline-block;
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #fff;
+        background: #334155;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="./assets/logo.png" alt="Publication Logo" />
+        <div>
+          <h1>Graffiti Publications</h1>
+          <p class="site-tag">
+            Graffiti Publications — Friendly Learning Resources for Kids
+          </p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a
+          class="small-link back"
+          href="./index.html"
+          aria-label="Back to Home"
+          style="
+            color: #1e3a8a;
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+          "
+          >← Home</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <div class="subjects-container">
+        <div class="single-card">
+          <h2 class="single-title">Chapters</h2>
+          <p class="single-desc">
+            Choose a chapter below to open the lesson video on YouTube.
+          </p>
+
+          <div id="chapters" class="chapters-list" role="list">
+            <!-- Chapters are injected by the script below -->
+          </div>
+
+          <!-- back button moved to header actions -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-col logo-section">
+          <a
+            href="https://www.curiopublishing.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Curio Publishing Home"
+          >
+            <img src="./assets/logo.png" alt="Graffiti Publications logo" />
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Graffiti Publications</h4>
+          <address><br /></address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Graffiti Publications | All Rights Reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      // Define chapters here. Replace youtube values with real video URLs.
+      const chapters = [
+        {
+          id: 1,
+          title: "Chapter - 01",
+          youtube:
+            "https://epochstudio.net/assets/graffiti/videos/gk/class_01/ch_1_1.mp4",
+        },
+        {
+          id: 2,
+          title: "Chapter - 02",
+          youtube:
+            "https://epochstudio.net/assets/graffiti/videos/gk/class_01/ch_2_1.mp4",
+        },
+        {
+          id: 3,
+          title: "Chapter - 03",
+          youtube:
+            "https://epochstudio.net/assets/graffiti/videos/gk/class_01/ch_3_1.mp4",
+        },
+        {
+          id: 4,
+          title: "Chapter - 04",
+          youtube:
+            "https://epochstudio.net/assets/graffiti/videos/gk/class_01/ch_4_1.mp4",
+        },
+      ];
+
+      const container = document.getElementById("chapters");
+      function render() {
+        container.innerHTML = chapters
+          .map(
+            (ch) => `
+          <a class="chapter-link" role="listitem" href="${ch.youtube}" target="_blank" rel="noopener noreferrer" id="ch-${ch.id}">${ch.title}</a>
+        `
+          )
+          .join("");
+      }
+
+      render();
+    </script>
+  </body>
+</html>
